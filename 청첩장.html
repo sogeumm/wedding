@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>정진승 ♥ 방소향 결혼합니다</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;1,300;1,400&family=Noto+Serif+KR:wght@200;300;400&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
+
+  <style>
+    /* =====================================================
+       🎨 디자인 설정 — 여기만 바꾸면 전체 스타일이 바뀌어요
+       ===================================================== */
+    :root {
+      /* 색상 */
+      --bg:       #FAF7F2;   /* 배경색          예) #FFFFFF 흰색 / #FAF7F2 베이지 */
+      --bg2:      #F2EDE6;   /* 카드 배경색      예) #F7F7F7 연회색 */
+      --line:     #DDD5C8;   /* 선 색깔          예) #E0E0E0 연회색 선 */
+      --text:     #2E2720;   /* 본문 글자색       예) #111111 블랙 */
+      --sub:      #9A8E83;   /* 흐린 글자색       예) #888888 회색 */
+      --dark-bg:  #2E2720;   /* 하단 배경색       예) #111111 블랙 */
+
+      /* 폰트 크기 */
+      --font-name:   28px;   /* 커버 이름 크기 */
+      --font-body:   14.5px; /* 본문 크기 */
+      --font-small:  12px;   /* 작은 글씨 크기 */
+
+      /* 여백 */
+      --sec-pad: 60px;       /* 섹션 위아래 여백 */
+      --side-pad: 40px;      /* 좌우 여백 */
+    }
+
+    /* =====================================================
+       📝 폰트 바꾸고 싶으면 아래에서 수정하세요
+         본문 폰트 선택지:
+           'Noto Serif KR'   → 기본 (깔끔한 명조)
+           'Noto Sans KR'    → 고딕 계열 (구글 폰트에서 추가 필요)
+         영문 폰트 선택지:
+           'Cormorant Garamond' → 우아한 이탤릭체 (기본)
+           'Playfair Display'   → 클래식한 세리프
+       ===================================================== */
+    body         { font-family: 'Noto Serif KR', serif; }
+    .en, .sec-label, .date-num, .cd-num, .cover-date-block
+                 { font-family: 'Cormorant Garamond', serif; }
+
+
+    /* =====================================================
+       아래부터는 레이아웃 코드예요.
+       내용(텍스트)만 바꾸고 싶으면 HTML 부분을 수정하세요.
+       ===================================================== */
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-weight: 300;
+      -webkit-font-smoothing: antialiased;
+      max-width: 480px;
+      margin: 0 auto;
+      overflow-x: hidden;
+    }
+
+    /* COVER */
+    .cover {
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 80px var(--side-pad);
+      position: relative;
+      background: var(--bg);
+    }
+    .cover-deco { position:absolute; top:0; bottom:0; left:50%; width:1px; background:var(--line); opacity:.35; transform:translateX(-50%); }
+    .cover-inner { position:relative; z-index:1; animation: fadeUp .9s ease both; }
+    .cover-year { font-size:11px; letter-spacing:.5em; color:var(--sub); margin-bottom:40px; }
+    .ko-names { font-size:var(--font-name); font-weight:400; letter-spacing:.18em; line-height:1.8; }
+    .ko-names .amp { display:block; font-style:italic; font-size:15px; font-weight:300; letter-spacing:.2em; color:var(--sub); margin:4px 0; }
+    .cover-rule { width:1px; height:48px; background:var(--line); margin:32px auto; }
+    .cover-date-block .big  { display:block; font-size:13px; letter-spacing:.4em; color:var(--sub); }
+    .cover-date-block .time { display:block; font-size:13px; letter-spacing:.25em; color:var(--sub); margin-top:8px; }
+    .cover-venue { font-size:11px; letter-spacing:.18em; color:var(--sub); margin-top:10px; }
+    .scroll-hint {
+      position:absolute; bottom:28px; left:50%; transform:translateX(-50%);
+      display:flex; flex-direction:column; align-items:center; gap:6px;
+      opacity:.3; animation: bounce 2.2s ease-in-out infinite;
+    }
+    .scroll-hint span { font-size:9px; letter-spacing:.3em; }
+
+    /* SECTION */
+    .sec { padding: var(--sec-pad) var(--side-pad); text-align:center; border-top:1px solid var(--line); }
+    .sec-label { display:block; font-style:italic; font-size:11px; letter-spacing:.4em; color:var(--sub); margin-bottom:28px; }
+
+    /* GREETING */
+    .greeting-text { font-size:var(--font-body); line-height:2.4; letter-spacing:.04em; }
+    .greeting-family { margin-top:40px; padding-top:28px; border-top:1px solid var(--line); font-size:var(--font-small); color:var(--sub); line-height:2.6; letter-spacing:.05em; }
+    .fam-row { display:flex; align-items:baseline; justify-content:center; gap:6px; }
+    .fam-lbl { font-size:10px; color:var(--text); letter-spacing:.1em; }
+    .fam-name { font-weight:400; color:var(--text); }
+
+    /* DATE */
+    .date-grid { display:grid; grid-template-columns:1fr 1px 1fr; border:1px solid var(--line); margin-bottom:0; }
+    .date-cell { padding:28px 20px; text-align:center; }
+    .date-div  { background:var(--line); }
+    .date-num  { font-size:52px; font-weight:300; line-height:1; display:block; }
+    .date-sub  { font-size:10px; letter-spacing:.3em; color:var(--sub); margin-top:6px; display:block; }
+    .date-time-row {
+      grid-column:1/-1; border-top:1px solid var(--line); padding:18px;
+      display:flex; justify-content:center; align-items:center; gap:14px;
+      font-size:14px; letter-spacing:.2em; color:var(--sub);
+    }
+    .date-time-row .sep { color:var(--line); }
+
+    /* COUNTDOWN */
+    .countdown { display:flex; border:1px solid var(--line); border-top:none; }
+    .cd-item { flex:1; padding:20px 12px; text-align:center; border-right:1px solid var(--line); }
+    .cd-item:last-child { border-right:none; }
+    .cd-num  { font-size:36px; font-weight:300; color:var(--text); line-height:1; display:block; }
+    .cd-lbl  { font-size:9px; letter-spacing:.25em; color:var(--sub); margin-top:5px; display:block; }
+
+    /* GALLERY */
+    .gallery-track {
+      display:flex; gap:2px; overflow-x:auto; scroll-snap-type:x mandatory;
+      -webkit-overflow-scrolling:touch; scrollbar-width:none;
+      margin:0 calc(-1 * var(--side-pad)); padding:0 var(--side-pad);
+    }
+    .gallery-track::-webkit-scrollbar { display:none; }
+    .gallery-item {
+      flex-shrink:0; width:calc(100vw - (var(--side-pad) * 2) - 8px);
+      max-width:380px; aspect-ratio:3/4; scroll-snap-align:start;
+      overflow:hidden; background:var(--bg2);
+    }
+    .gallery-item img { width:100%; height:100%; object-fit:cover; display:block; }
+    .ph { width:100%; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; color:var(--sub); opacity:.4; }
+    .ph svg { width:32px; height:32px; }
+    .ph span { font-size:11px; letter-spacing:.1em; }
+    .gallery-dots { display:flex; justify-content:center; gap:6px; margin-top:16px; }
+    .dot { width:4px; height:4px; border-radius:50%; background:var(--line); transition:background .3s; }
+    .dot.active { background:var(--text); }
+
+    /* VENUE */
+    .venue-name { font-size:18px; font-weight:400; letter-spacing:.12em; }
+    .venue-hall { font-size:var(--font-small); letter-spacing:.15em; color:var(--sub); margin:6px 0 16px; }
+    .venue-addr { font-size:12.5px; color:var(--sub); line-height:2; letter-spacing:.04em; margin-bottom:20px; }
+    .map-frame  { width:100%; aspect-ratio:16/10; border:none; display:block; filter:grayscale(30%); }
+    .map-btns   { display:grid; grid-template-columns:1fr 1fr 1fr; border:1px solid var(--line); border-top:none; }
+    .btn-map {
+      display:flex; align-items:center; justify-content:center; gap:5px;
+      padding:13px 8px; font-size:11.5px; letter-spacing:.06em; color:var(--text);
+      text-decoration:none; background:var(--bg); font-family:inherit;
+      border-right:1px solid var(--line); transition:background .2s;
+    }
+    .btn-map:last-child { border-right:none; }
+    .btn-map:active { background:var(--bg2); }
+
+    /* CONTACT */
+    .contact-grid { display:grid; grid-template-columns:1fr 1fr; border:1px solid var(--line); margin-top:24px; }
+    .contact-card { padding:28px 16px; text-align:center; }
+    .contact-card:first-child { border-right:1px solid var(--line); }
+    .c-role  { font-size:10px; letter-spacing:.25em; color:var(--sub); margin-bottom:12px; display:block; }
+    .c-name  { font-size:17px; font-weight:400; letter-spacing:.1em; margin-bottom:16px; }
+    .c-parents { font-size:var(--font-small); color:var(--sub); line-height:2.5; }
+    .c-p-row { display:flex; justify-content:center; align-items:baseline; gap:5px; }
+    .c-p-lbl { font-size:10px; color:var(--text); letter-spacing:.1em; }
+
+    /* SHARE */
+    .share-sec { background:var(--dark-bg); padding:var(--sec-pad) var(--side-pad); text-align:center; border-top:1px solid var(--line); }
+    .share-sec .sec-label { color:rgba(255,255,255,.3); }
+    .share-desc { font-size:14px; line-height:2.3; color:rgba(255,255,255,.5); margin-bottom:32px; letter-spacing:.05em; }
+    .btn-share {
+      display:inline-flex; align-items:center; gap:8px;
+      padding:15px 32px; background:transparent; color:white;
+      border:1px solid rgba(255,255,255,.28); font-size:12px;
+      letter-spacing:.22em; font-family:inherit; cursor:pointer; transition:background .2s;
+    }
+    .btn-share:active { background:rgba(255,255,255,.08); }
+
+    footer { background:var(--dark-bg); padding:20px; text-align:center; font-size:11px; color:rgba(255,255,255,.2); letter-spacing:.2em; border-top:1px solid rgba(255,255,255,.07); }
+
+    /* ANIMATION */
+    @keyframes fadeUp  { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:none} }
+    @keyframes bounce  { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(7px)} }
+    .reveal { opacity:0; transform:translateY(24px); transition:opacity .75s ease,transform .75s ease; }
+    .reveal.on { opacity:1; transform:none; }
+  </style>
+</head>
+<body>
+
+<!-- =====================================================
+     📝 내용 수정 가이드
+     아래 HTML에서 텍스트만 찾아서 바꾸세요.
+     <!-- 수정 --> 주석이 달린 곳이 바꿀 수 있는 부분이에요.
+     ===================================================== -->
+
+<!-- ══ COVER ══ -->
+<div class="cover">
+  <div class="cover-deco"></div>
+  <div class="cover-inner">
+
+    <p class="cover-year en">WEDDING · 2026</p>  <!-- 수정: 연도 -->
+
+    <h1 class="ko-names">
+      정진승  <!-- 수정: 신랑 이름 -->
+      <span class="amp en">&amp;</span>
+      방소향  <!-- 수정: 신부 이름 -->
+    </h1>
+
+    <div class="cover-rule"></div>
+
+    <div class="cover-date-block en">
+      <span class="big">2026 · 11 · 08 · SUN</span>  <!-- 수정: 날짜 -->
+      <span class="time">오후 1시 30분</span>          <!-- 수정: 시간 -->
+    </div>
+    <p class="cover-venue">하우스오브드메르 아벨린홀</p>  <!-- 수정: 장소 -->
+
+  </div>
+  <div class="scroll-hint">
+    <span>SCROLL</span>
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none">
+      <path d="M12 5v14M6 13l6 6 6-6" stroke="currentColor" stroke-width="1.3"/>
+    </svg>
+  </div>
+</div>
+
+<!-- ══ GREETING ══ -->
+<section class="sec reveal">
+  <span class="sec-label">Invitation</span>
+
+  <!-- 수정: 인사말 -->
+  <p class="greeting-text">
+    낯선 도시 파리에서<br>
+    모든 계절이 기대되는 사람을 만났습니다.<br><br>
+    이제 각자의 길은 하나가 되어,<br>
+    부부라는 이름으로 여행을 시작합니다.<br><br>
+    설레는 첫 출발에 함께해 주세요.
+  </p>
+
+  <div class="greeting-family">
+    <!-- 수정: 가족 정보 -->
+    <div class="fam-row">
+      <span class="fam-lbl">신랑</span>
+      <span>정한웅 · 최문실의 아들</span>
+      <span class="fam-name">정진승</span>
+    </div>
+    <div class="fam-row">
+      <span class="fam-lbl">신부</span>
+      <span>방두현 · 최서연의 딸</span>
+      <span class="fam-name">방소향</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══ DATE ══ -->
+<section class="sec reveal">
+  <span class="sec-label">Date &amp; Time</span>
+  <div class="date-grid">
+    <div class="date-cell">
+      <span class="date-num">11</span>       <!-- 수정: 월 -->
+      <span class="date-sub">NOVEMBER</span> <!-- 수정: 월 영문 -->
+    </div>
+    <div class="date-div"></div>
+    <div class="date-cell">
+      <span class="date-num">08</span>       <!-- 수정: 일 -->
+      <span class="date-sub">SUNDAY</span>   <!-- 수정: 요일 영문 -->
+    </div>
+    <div class="date-time-row">
+      <span>2026년</span>                    <!-- 수정: 연도 -->
+      <span class="sep">|</span>
+      <span>일요일</span>                    <!-- 수정: 요일 -->
+      <span class="sep">|</span>
+      <span>오후 1시 30분</span>             <!-- 수정: 시간 -->
+    </div>
+  </div>
+  <div class="countdown">
+    <div class="cd-item"><span class="cd-num" id="cd-d">--</span><span class="cd-lbl">DAYS</span></div>
+    <div class="cd-item"><span class="cd-num" id="cd-h">--</span><span class="cd-lbl">HOURS</span></div>
+    <div class="cd-item"><span class="cd-num" id="cd-m">--</span><span class="cd-lbl">MINS</span></div>
+  </div>
+</section>
+
+<!-- ══ GALLERY ══ -->
+<section class="sec reveal" style="padding-left:0;padding-right:0;">
+  <span class="sec-label" style="display:block;padding:0 var(--side-pad) 28px;">Gallery</span>
+  <div class="gallery-track" id="gallery">
+    <!-- 수정: photo1.jpg ~ photo5.jpg 파일을 같은 폴더에 넣으세요 -->
+    <!-- 사진 개수를 늘리려면 <div class="gallery-item">...</div> 를 복사해서 추가하세요 -->
+    <div class="gallery-item"><img src="photo1.jpg" alt="" onerror="showPh(this)"></div>
+    <div class="gallery-item"><img src="photo2.jpg" alt="" onerror="showPh(this)"></div>
+    <div class="gallery-item"><img src="photo3.jpg" alt="" onerror="showPh(this)"></div>
+    <div class="gallery-item"><img src="photo4.jpg" alt="" onerror="showPh(this)"></div>
+    <div class="gallery-item"><img src="photo5.jpg" alt="" onerror="showPh(this)"></div>
+  </div>
+  <div class="gallery-dots" id="dots">
+    <!-- 수정: 사진 개수만큼 <div class="dot"></div> 를 맞춰주세요 -->
+    <div class="dot active"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+  </div>
+</section>
+
+<!-- ══ VENUE ══ -->
+<section class="sec reveal">
+  <span class="sec-label">Location</span>
+  <p class="venue-name">하우스오브드메르</p>      <!-- 수정: 예식장 이름 -->
+  <p class="venue-hall">3F · AVELLIN HALL</p>     <!-- 수정: 홀 이름 -->
+  <p class="venue-addr">광주광역시 광산구 임방울대로 549</p>  <!-- 수정: 주소 -->
+
+  <!-- 수정: q= 뒤에 주소를 바꾸면 지도 위치가 바뀌어요 -->
+  <iframe class="map-frame"
+    src="https://maps.google.com/maps?q=광주광역시+광산구+임방울대로+549&output=embed&z=16"
+    loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade">
+  </iframe>
+
+  <div class="map-btns">
+    <!-- 수정: 각 지도 앱 링크에서 장소 이름을 바꾸세요 -->
+    <a class="btn-map" href="https://map.kakao.com/?q=하우스오브드메르" target="_blank">카카오맵</a>
+    <a class="btn-map" href="https://map.naver.com/v5/search/하우스오브드메르" target="_blank">네이버지도</a>
+    <a class="btn-map" href="https://app.tmap.co.kr/tmap2/mobile/route_detail.jsp?goalname=하우스오브드메르" target="_blank">T맵</a>
+  </div>
+</section>
+
+<!-- ══ CONTACTS ══ -->
+<section class="sec reveal">
+  <span class="sec-label">Contact</span>
+  <div class="contact-grid">
+    <!-- 수정: 신랑측 정보 -->
+    <div class="contact-card">
+      <span class="c-role">신 랑</span>
+      <p class="c-name">정진승</p>
+      <div class="c-parents">
+        <div class="c-p-row"><span class="c-p-lbl">부</span><span>정한웅</span></div>
+        <div class="c-p-row"><span class="c-p-lbl">모</span><span>최문실</span></div>
+      </div>
+    </div>
+    <!-- 수정: 신부측 정보 -->
+    <div class="contact-card">
+      <span class="c-role">신 부</span>
+      <p class="c-name">방소향</p>
+      <div class="c-parents">
+        <div class="c-p-row"><span class="c-p-lbl">부</span><span>방두현</span></div>
+        <div class="c-p-row"><span class="c-p-lbl">모</span><span>최서연</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SHARE ══ -->
+<div class="share-sec reveal">
+  <span class="sec-label">Share</span>
+  <!-- 수정: 공유 문구 -->
+  <p class="share-desc">저희의 소식을<br>소중한 분들께 전해주세요.</p>
+  <button class="btn-share" onclick="shareCard()">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none">
+      <circle cx="18" cy="5" r="3" stroke="currentColor" stroke-width="1.3"/>
+      <circle cx="6" cy="12" r="3" stroke="currentColor" stroke-width="1.3"/>
+      <circle cx="18" cy="19" r="3" stroke="currentColor" stroke-width="1.3"/>
+      <path d="M8.59 13.51l6.83 3.98M15.41 6.51L8.59 10.49" stroke="currentColor" stroke-width="1.3"/>
+    </svg>
+    청첩장 공유하기
+  </button>
+</div>
+
+<!-- 수정: 하단 문구 -->
+<footer>2026 · JUNG JINSEUNG &amp; BANG SOHYANG</footer>
+
+<script>
+  /* ── 카운트다운 ──────────────────────────────
+     수정: 날짜와 시간을 바꿔주세요
+     형식: 'YYYY-MM-DDTHH:MM:SS'
+     오후 1시 30분 = T13:30:00
+  ─────────────────────────────────────────── */
+  const WEDDING = new Date('2026-11-08T13:30:00');
+
+  function pad(n) { return String(n).padStart(2,'0'); }
+  function tick() {
+    const diff = WEDDING - new Date();
+    if (diff <= 0) {
+      ['cd-d','cd-h','cd-m'].forEach(id => document.getElementById(id).textContent = '00');
+      return;
+    }
+    document.getElementById('cd-d').textContent = pad(Math.floor(diff / 86400000));
+    document.getElementById('cd-h').textContent = pad(Math.floor(diff % 86400000 / 3600000));
+    document.getElementById('cd-m').textContent = pad(Math.floor(diff % 3600000  / 60000));
+  }
+  tick(); setInterval(tick, 30000);
+
+  /* ── 갤러리 플레이스홀더 ─────────────────── */
+  function showPh(img) {
+    img.parentElement.innerHTML = `<div class="ph">
+      <svg viewBox="0 0 24 24" fill="none">
+        <path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z" fill="currentColor"/>
+      </svg>
+      <span>사진을 추가해 주세요</span>
+    </div>`;
+  }
+
+  /* ── 갤러리 dot 인디케이터 ──────────────── */
+  const track = document.getElementById('gallery');
+  const dots  = document.querySelectorAll('#dots .dot');
+  track.addEventListener('scroll', () => {
+    const idx = Math.round(track.scrollLeft / track.clientWidth);
+    dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+  }, { passive: true });
+
+  /* ── 스크롤 등장 애니메이션 ─────────────── */
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  /* ── 공유하기 ───────────────────────────────
+     수정: title, text 의 문구를 바꾸세요
+  ─────────────────────────────────────────── */
+  function shareCard() {
+    const data = {
+      title: '정진승 ♥ 방소향 결혼합니다',
+      text:  '2026년 11월 8일 일요일 오후 1시 30분\n하우스오브드메르 아벨린홀',
+      url:   window.location.href
+    };
+    if (navigator.share) navigator.share(data).catch(()=>{});
+    else navigator.clipboard.writeText(window.location.href)
+          .then(()=>alert('링크가 복사되었습니다 ✓'))
+          .catch(()=>{});
+  }
+</script>
+</body>
+</html>
